@@ -313,8 +313,7 @@
 
                             @if (!empty($configMan->ai))
                                 <div class="form-group col-md-12 col-sm-12">
-                                    <label for="keyai">Key AI: <a target="_blank"
-                                            href="https://nasanivietnam.net/huong-dan-tao-key-gemini-api-de-su-dung-cong-cu-viet-bai-tu-dong-bang-ai.html">{{ __('admin.linkhungdndangkykeyai') }}</a></label>
+                                    <label for="keyai">Key AI:</label>
                                     <textarea class="form-control text-sm code-javascript" name="data[options][keyai]" id="keyai" rows="5"
                                         placeholder="Iframe google">{{ Func::decodeHtmlChars(Flash::get('keyai')) ?: Func::decodeHtmlChars(@$options['keyai']) }}</textarea>
                                 </div>

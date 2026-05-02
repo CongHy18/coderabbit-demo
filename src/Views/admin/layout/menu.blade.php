@@ -2,7 +2,9 @@
     <div class="app-brand demo justify-content-center">
         <a href="{{ url('index') }}" class="">
             <span class="app-brand-logo demo">
-                <img src="@asset('assets/admin/img/avatars/nasani.png')" alt class="h-auto transition" />
+                <span class="app-menu-logo demo">
+                    <span class="app-menu-text fw-bold">Administrator</span>
+                </span>
             </span>
         </a>
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large d-xxl-none close-menu-admin">

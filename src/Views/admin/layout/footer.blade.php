@@ -7,9 +7,8 @@
           <script>
             document.write(new Date().getFullYear());
           </script>
-          , Developed by <a href="https://nasani.vn" target="_blank" class="fw-medium">Nasani</a>
         </div>
-        <div class="d-none d-lg-inline-block">{{ __('admin.cngtytnhhcngnghphnmmnasani') }}</div>
+        <div class="d-none d-lg-inline-block">© Administrator Control Panel</div>
       </div>
     </div>
   </div>

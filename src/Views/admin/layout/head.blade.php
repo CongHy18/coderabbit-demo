@@ -5,4 +5,4 @@
 <link href="@asset('assets/admin/img/favicon/nasani_favicon.ico')" rel="shortcut icon" type="image/x-icon" />
 <link rel="icon" type="image/x-icon" href="@asset('assets/admin/img/favicon/nasani_favicon.ico')" />
 <meta name="robots" content="noindex,nofollow" />
-<title>{{ __('admin.administratornasanivitnam') }}</title>
+<title>Administrator - Control Panel</title>
