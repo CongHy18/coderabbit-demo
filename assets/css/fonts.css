@@ -1,0 +1,30 @@
+
+@font-face { font-family: 'SVN-HC Strenuous'; src: url('../fonts/font/SVN-HC-Strenuous.woff2') format('woff2'),
+ url('../fonts/font/SVN-HC-Strenuous.woff') format('woff'); font-weight: normal; font-style: normal; font-display: swap; } 
+
+ @font-face { font-family: 'SVN-Gilroy Regular'; src: url('../fonts/font/SVN-Gilroy.woff2') format('woff2'),
+ url('../fonts/font/SVN-Gilroy.woff') format('woff'); font-weight: normal; font-style: normal; font-display: swap; } 
+
+@font-face { font-family: 'SVN-Gilroy XBold'; src: url('../fonts/font/SVN-GilroyXBold.woff2') format('woff2'),
+ url('../fonts/font/SVN-GilroyXBold.woff') format('woff'); font-weight: bold; font-style: normal; font-display: swap; } 
+
+@font-face { font-family: 'SVN-Gilroy Medium'; src: url('../fonts/font/SVN-GilroyMedium.woff2') format('woff2'),
+ url('../fonts/font/SVN-GilroyMedium.woff') format('woff'); font-weight: 500; font-style: normal; font-display: swap; } 
+
+@font-face { font-family: 'SVN-Gilroy Heavy'; src: url('../fonts/font/SVN-GilroyHeavy.woff2') format('woff2'),
+ url('../fonts/font/SVN-GilroyHeavy.woff') format('woff'); font-weight: 900; font-style: normal; font-display: swap; } 
+
+@font-face { font-family: 'SVN-Gilroy SemiBold'; src: url('../fonts/font/SVN-GilroySemiBold.woff2') format('woff2'),
+ url('../fonts/font/SVN-GilroySemiBold.woff') format('woff'); font-weight: 600; font-style: normal; font-display: swap; } 
+
+@font-face { font-family: 'SVN-Gilroy Bold'; src: url('../fonts/font/SVN-GilroyBold.woff2') format('woff2'),
+ url('../fonts/font/SVN-GilroyBold.woff') format('woff'); font-weight: bold; font-style: normal; font-display: swap; } 
+
+@font-face { font-family: 'SVN-Gilroy Heavy'; src: url('../fonts/font/SVN-GilroyHeavy.woff2') format('woff2'),
+ url('../fonts/font/SVN-GilroyHeavy.woff') format('woff'); font-weight: 900; font-style: normal; font-display: swap; } 
+
+@font-face { font-family: 'SVN-Gilroy Black'; src: url('../fonts/font/SVN-GilroyBlack.woff2') format('woff2'),
+ url('../fonts/font/SVN-GilroyBlack.woff') format('woff'); font-weight: 900; font-style: normal; font-display: swap; } 
+
+@font-face { font-family: 'Montserrat Black'; src: url('../fonts/font/Montserrat-Black.woff2') format('woff2'),
+ url('../fonts/font/Montserrat-Black.woff') format('woff'); font-weight: 900; font-style: normal; font-display: swap; } 

@@ -1,0 +1,64 @@
+
+/* Responsive */
+@media (max-width: 1001px){
+ .container-wrapper { overflow: hidden; } 
+.header-wrapper { padding: 0.1px 0 0 0; } 
+.menu { display: none; } 
+.main-widget { bottom: 160px; right: 5px; } 
+ }
+@media (max-width: 768px){
+ .footer-news, .col-start, .col-end { -ms-flex: 0 0 100%; -webkit-box-flex: 0; -webkit-flex: 0 0 100%; -moz-box-flex: 0; flex: 0 0 100%; max-width: 100%; } 
+ }
+@media (max-width: 550px) { } 
+@media (max-width: 440px) { } 
+@media (max-width: 369px) { } 
+
+
+
+/* MEDIA NO CHANGE */
+@media (max-width: 991px){
+.splide__arrow { display: none; } 
+.menu { display: none !important; } 
+.menu-res { display: flex !important; } 
+.logo-mb { display: inline-block; text-align: center; max-width: 200px; } 
+.menu-backdrop { background: #000; opacity: .8; z-index: 998; left: 0; top: 0; position: fixed; width: 100%; height: 100%; display: none; } 
+.menu-mobile-bar { background: var(--color-main); color: var(--color-white); padding: 5px 10px; width: 100%; display: flex; align-items: center; justify-content: space-between; cursor: pointer; position: sticky; top: 0; z-index: 10; box-shadow: rgba(100,100,111,.2) 0 5px 20px; } 
+.menu-mobile-panel { position: fixed; top: 0; left: -100%; bottom: 0; width: 350px; max-width: 85%; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,.05); transition: .5s; z-index: 9999999; } 
+.menu-mobile-active .menu-mobile-panel { left: 0; } 
+.menu-mobile-inner { display: flex; flex-direction: column; position: absolute; top: 0; bottom: 0; height: 100%; width: 100%; } 
+.menu-mobile-header { padding: 10px; position: relative; background: var(--color-main); filter: drop-shadow(0 4px 3px rgba(0,0,0,.07)) drop-shadow(0 2px 2px rgba(0,0,0,.06)); } 
+.menu-mobile-content { padding: 5px 5px 5px 15px; position: relative; overflow-y: scroll; height: 100%; -webkit-overflow-scrolling: touch; overscroll-behavior: none; } 
+.menu-mobile-active { left: 0; transition: .5s; } 
+.menu-mobile-panel ul { list-style: none; padding: 0; margin: 0; } 
+.menu-mobile-panel ul li.li-tim { display: none; } 
+.menu-mobile-panel ul li h2 { font-size: 17px; margin-bottom: 0; } 
+.menu-mobile-panel ul li b { display: inline-block; vertical-align: top; margin-right: 8px; } 
+.menu-mobile-panel ul li b img { display: inline-block; vertical-align: top; } 
+.menu-mobile-panel ul li a { color: #191919; padding: 8px 30px 8px 5px; position: relative; font-size: 16px; transition: .3s !important; font-weight: 500; border-radius: 10px; display: flex; align-items: center; gap: 12px; } 
+.menu-mobile-panel ul li a svg { display: none; } 
+.menu-mobile-panel ul li a i { position: absolute; right: 5px; width: 25px; height: 25px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--color-main); border-radius: 50%; top: calc(50% - 25px / 2); } 
+.menu-mobile-panel ul li a.active2 i { transform: rotate(90deg); color: #fff; box-shadow: 0 0 0 25px var(--color-main) inset; } 
+.menu-mobile-panel ul ul { display: none; padding-left: 5px; margin: 0; } 
+.menu-mobile-panel ul li ul li a { padding-left: 10px; padding-top: 0; color: #6f6f6f; font-family: var(--font-regular); } 
+.menu-mobile-panel ul li ul li ul li a { padding-left: 10px; padding-top: 0;padding-bottom: 5px;font-size: 13px; } 
+.menu-mobile-panel ul li:last-child a { margin-bottom: 0; } 
+.company-info ul li { list-style: none; color: #000; font-weight: 500; margin-bottom: 15px; } 
+.company-info ul li:last-child { margin-bottom: 0; } 
+.company-info ul li i { font-size: 19px; margin-right: 10px; color: var(--color-main); } 
+.close-menu { display: inline-block; color: var(--color-white); cursor: pointer; position: absolute; top: 5px; right: 5px; width: 25px; } 
+.menu-mobile-footer { padding: 10px; margin-top: auto; background: #f7f7f7; border-top: solid 1px #e4e8ed; } 
+.img-auto img { width: auto !important; height: auto !important; } 
+.scrollToTop { right: 15px; } 
+.btn-buy { font-size: 14px; } 
+.btn-product { font-size: 13px; } 
+.scroll-auto { justify-content: start !important; overflow-x: auto !important; padding-bottom: 10px; } 
+.scroll-auto span { min-width: max-content; } 
+.scroll-auto::-webkit-scrollbar { height: 3px; } 
+.scrollToTop { bottom: 80px; right: 10px; } 
+footer { margin-bottom: 50px; } 
+.menu-mobile .collapse { visibility: unset; } 
+.breadCrumbs .breadcrumb { border-radius: 10px; gap: 5px; padding: 5px 10px; } 
+.breadcrumb li { gap: 10px; } 
+.prodetail__header { grid-template-columns: repeat(1, minmax(0, 1fr)); } 
+.search-res .icon-search { color: var(--color-white); } 
+ }

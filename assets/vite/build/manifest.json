@@ -1,0 +1,29 @@
+{
+  "assets/css/style.css": {
+    "file": "assets/style-ChJi2Cci.css",
+    "src": "assets/css/style.css",
+    "isEntry": true,
+    "name": "style",
+    "names": [
+      "style.css"
+    ]
+  },
+  "assets/vite/css/app.css": {
+    "file": "assets/app-DO9GeDEd.js",
+    "name": "app",
+    "src": "assets/vite/css/app.css",
+    "isEntry": true,
+    "css": [
+      "assets/app-B2syPSni.css"
+    ]
+  },
+  "assets/vite/js/app.js": {
+    "file": "assets/app-AC75J61t.js",
+    "name": "app",
+    "src": "assets/vite/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "assets/vite/css/app.css"
+    ]
+  }
+}

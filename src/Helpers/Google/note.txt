@@ -1,0 +1,67 @@
+// Thêm vào config/app.php
+'aliases' => [
+    .....
+    "GoogleClient" => \NASANICORE\Helpers\Google\Facade\Google::class,
+],
+'providers' => [
+    .....
+    \NASANICORE\Helpers\Google\Providers\GoogleServiceProvider::class,
+]
+
+// Lấy Url Login
+GoogleClient::createAuthUrl()
+//
+Route
+NASANIRouter::get('/google-redirect', 'UserController@googleRedirect')->name('google.redirect');
+Controller
+public function googleRedirect(Request $request)
+{
+    $code = $request->query('code');
+    $client = app()->make('google');
+    $token = \GoogleClient::fetchAccessTokenWithAuthCode($code);
+    $client->setAccessToken($token);
+    $google_oauth = new Google_Service_Oauth2($client);
+    $google_account_info = $google_oauth->userinfo->get();
+
+    $email = $google_account_info->email;
+    $name = $google_account_info->name;
+    $id = $google_account_info->id;
+    $photo = !empty($google_account_info->picture) ? $google_account_info->picture : null;
+    if(config('google.check_email')){
+        if($this->isNasaniEmail($email) == false){
+            return response()->redirect(url('login'));
+        }
+    }
+    $emailNotDot = str_replace('.', '', $email);
+    $getUser = UserModel::where('email', $emailNotDot)->orWhere('email', $email)->first();
+    if(!$getUser){
+        $newUser = new UserModel();
+        $newUser->username = 'google_'.$id;
+        $newUser->email = $email;
+        $newUser->fullname = $name;
+        $newUser->status = 1;
+        $newUser->account_id = 0;
+        $newUser->google_id = $id;
+        $newUser->create_by = 'google';
+        
+        $newUser->uuid = \Func::generate_uuid();
+        $newUser->save();
+        $role = Role::where('name', ADMIN)->first();
+        if (!empty($role)) {
+            $newUser->grantRole($role);
+        }
+        if($photo){
+            $newUser->avatar = \Func::downloadImage($photo, upload_path('user'), 'google_photo_'.$id);
+            $newUser->save();
+        }
+        $login = Auth::guard('admin')->login($newUser,true);
+        return response()->redirect(url('manager'));
+    } else {
+        if(empty($getUser->google_id)){
+            $getUser->google_id = $id;
+            $getUser->save();
+        }
+        $login = Auth::guard('admin')->login($getUser,true);
+        return response()->redirect(url('manager'));
+    }
+}
