@@ -1,0 +1,56 @@
+<div class="product-item relative">
+ <a href="<?php echo \html_entity_decode(url('slugweb', ['slug' => $product[$sluglang]])??'', ENT_QUOTES, 'UTF-8'); ?>" class="scale-img relative block z-[1]">
+ <div
+ class="product-item__images mb-[10px] md:mb-[20px] rounded-[12px] bg-[linear-gradient(180deg,_#9CC041,_#114C27)] p-[2px] overflow-hidden">
+ <span class="bg-white block rounded-[10px] overflow-hidden text-center content-center">
+ <?php echo $this->runChild('component.image', [
+ 'class' => 'lazy',
+ 'w' => 418,
+ 'h' => 418,
+ 'z' => 2,
+ 'is_watermarks' => false,
+ 'destination' => 'product',
+ 'image' => $product['photo'] ?? '',
+ 'alt' => $product['name' . $lang] ?? '',
+ ]); ?>
+ </span>
+ <?php /*  <img class="w-100" src="<?php echo \html_entity_decode(assets_photo($product->img->photo->thumb, $product['photo'], 'watermarks')??'', ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo \html_entity_decode($product['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?>" width="<?php echo \html_entity_decode($product->img->photo->width??'', ENT_QUOTES, 'UTF-8'); ?>" height="<?php echo \html_entity_decode($product->img->photo->height??'', ENT_QUOTES, 'UTF-8'); ?>">  */ ?>
+ </div>
+ <div class="product-item__info">
+ <h3
+ class="product-item__name text-split font-medium text-[15px] md:text-[18px] uppercase text-title hover:text-danger line-clamp-[1] mb-[5px] text-center">
+ <?php echo \html_entity_decode($product['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?></h3>
+ <div class="product-item__price flex items-center justify-center gap-[5px]">
+ <?php if(empty($product['sale_price'])): ?>
+ <?php if(empty($product['regular_price'])): ?>
+ <span
+ class="product-item__price--new font-medium text-[15px] md:text-[18px] text-[#924E27] leading-[1.5]"><?php echo \html_entity_decode(__('web.gia')??'', ENT_QUOTES, 'UTF-8'); ?>:
+ <?php echo \html_entity_decode(__('web.lienhe')??'', ENT_QUOTES, 'UTF-8'); ?></span>
+ <?php else: ?>
+ <span
+ class="product-item__price--new font-medium text-[15px] md:text-[18px] text-[#924E27] leading-[1.5]"><?php echo \html_entity_decode(Func::formatMoney($product['regular_price'])??'', ENT_QUOTES, 'UTF-8'); ?></span>
+ <?php endif; ?>
+ <?php else: ?>
+ <span
+ class="product-item__price--new font-medium text-[15px] md:text-[18px] text-[#924E27] leading-[1.5]"><?php echo \html_entity_decode(Func::formatMoney($product['sale_price'])??'', ENT_QUOTES, 'UTF-8'); ?></span>
+ <span
+ class="product-item__price--old mx-[5px] font-regular line-through text-[13px] text-gray-700 leading-[1.5]"><?php echo \html_entity_decode(Func::formatMoney($product['regular_price'])??'', ENT_QUOTES, 'UTF-8'); ?></span>
+ <span
+ class="product-item__price--per absolute right-[10px] top-[10px] bg-main rounded-[5px] font-medium text-[12px] leading-[1] text-white px-[10px] py-[7px]">-<?php echo \html_entity_decode($product['discount']??'', ENT_QUOTES, 'UTF-8'); ?>%</span>
+ <?php endif; ?>
+ </div>
+ </div>
+ <?php if(env('CART_ENABLED', false)): ?>
+ <div class="product-item__cart flex flex-col md:flex-row gap-[10px] mt-[10px]">
+ <button
+ class="product-item__btn bg-main font-medium text-white hover:bg-title transition-all duration-300 product-item__btn--addnow w-full md:w-[60%]"
+ class="addcart addnow" data-id="<?php echo \html_entity_decode($product['id']??'', ENT_QUOTES, 'UTF-8'); ?>"
+ data-action="addnow"><?php echo \html_entity_decode(__('web.themvaogio')??'', ENT_QUOTES, 'UTF-8'); ?></button>
+ <button
+ class="product-item__btn bg-main-v2 font-medium text-white hover:bg-title transition-all duration-300 product-item__btn--buynow w-full md:w-[40%]"
+ class="addcart buynow" data-id="<?php echo \html_entity_decode($product['id']??'', ENT_QUOTES, 'UTF-8'); ?>"
+ data-action="buynow"><?php echo \html_entity_decode(__('web.muangay')??'', ENT_QUOTES, 'UTF-8'); ?></button>
+ </div>
+ <?php endif; ?>
+ </a>
+</div>

@@ -1,0 +1,116 @@
+<div class="menu">
+ <div class="wrap-content">
+ <ul class="menu-main menu-desktop">
+ <li>
+ <a class="<?php echo \html_entity_decode($com == 'trang-chu' ? 'active' : ''??'', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo \html_entity_decode(url('index.' . $lang)??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php echo \html_entity_decode(__('web.trangchu')??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </li>
+ <li>
+ <a class="<?php echo \html_entity_decode($com == 'gioi-thieu' ? 'active' : ''??'', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo \html_entity_decode(url('intro.' . $lang)??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php echo \html_entity_decode(__('web.gioithieu')??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </li>
+ <li>
+ <a class="<?php echo \html_entity_decode($com == 'linh-vuc-hoat-dong' ? 'active' : ''??'', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo \html_entity_decode(url('field.' . $lang)??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php echo \html_entity_decode(__('web.linhvuchoatdong')??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </li>
+ <?php /* PRODUCT */ ?>
+ <li class="menu-category">
+ <a class="<?php echo \html_entity_decode($com == 'san-pham' ? 'active' : ''??'', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo \html_entity_decode(url('product.' . $lang)??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php echo \html_entity_decode(__('web.sanpham')??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ <?php /* LEVEL 2 */ ?>
+ <div class="menu-lvl menu-lvl-2">
+ <ul>
+ <?php $__currentLoopData = $productList; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $vlist): $loop = $this->incrementLoopIndices();  ?>
+ <li>
+ <a href="<?php echo \html_entity_decode($vlist->slug??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php echo \html_entity_decode($vlist['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ <?php /* LEVEL 3 */ ?>
+ <?php if($vlist->getCategoryCats->isNotEmpty()): ?>
+ <div class="menu-lvl menu-lvl-3">
+ <ul>
+ <?php $__currentLoopData = $vlist->getCategoryCats; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $vcat): $loop = $this->incrementLoopIndices();  ?>
+ <li>
+ <a href="<?php echo \html_entity_decode($vcat->slug??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php echo \html_entity_decode($vcat['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ <?php /* LEVEL 4 */ ?>
+ <?php if($vcat->getCategoryItems->isNotEmpty()): ?>
+ <div class="menu-lvl menu-lvl-4">
+ <ul>
+ <?php $__currentLoopData = $vcat->getCategoryItems; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $vitem): $loop = $this->incrementLoopIndices();  ?>
+ <li>
+ <a href="<?php echo \html_entity_decode($vitem->slug??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php echo \html_entity_decode($vitem['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </li>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </ul>
+ </div>
+ <?php endif; ?>
+ </li>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </ul>
+ </div>
+ <?php endif; ?>
+ </li>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </ul>
+ </div>
+ </li>
+ <li>
+ <a class="<?php echo \html_entity_decode($com == 'du-an' ? 'active' : ''??'', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo \html_entity_decode(url('project.' . $lang)??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php echo \html_entity_decode(__('web.duan')??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </li>
+ <li>
+ <a class="<?php echo \html_entity_decode($com == 'tin-tuc' ? 'active' : ''??'', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo \html_entity_decode(url('news.' . $lang)??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php echo \html_entity_decode(__('web.tintuc')??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </li>
+ <li>
+ <a class="<?php echo \html_entity_decode($com == 'tuyen-dung' ? 'active' : ''??'', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo \html_entity_decode(url('recruitment.' . $lang)??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php echo \html_entity_decode(__('web.tuyendung')??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </li>
+ <li>
+ <a class="<?php echo \html_entity_decode($com == 'lien-he' ? 'active' : ''??'', ENT_QUOTES, 'UTF-8'); ?>" href="<?php echo \html_entity_decode(url('contact.' . $lang)??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php echo \html_entity_decode(__('web.lienhe')??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </li>
+ <?php /* SEARCH */ ?>
+ <li class="menu-search md:block hidden">
+ <div class="search-popup">
+ <p class="icon-search transition">
+ <i class="fa fa-search"></i>
+ </p>
+ <div class="search-grid w-clear">
+ <p onclick="onSearch('keyword-pc');">
+ <i class="fa fa-search"></i>
+ </p>
+ <input type="text" id="keyword-pc" name="keyword-pc"
+ placeholder="<?php echo \html_entity_decode(__('web.nhaptukhoa')??'', ENT_QUOTES, 'UTF-8'); ?>" onkeypress="doEnter(event,'keyword-pc');" />
+ </div>
+ </div>
+ </li>
+ </ul>
+ </div>
+</div>

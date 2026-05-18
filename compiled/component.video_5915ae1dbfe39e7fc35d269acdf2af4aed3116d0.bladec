@@ -1,0 +1,145 @@
+<?php 
+ $types = $types ?? 'default';
+ ?>
+
+<?php if($types === 'select'): ?>
+ <div class="video-main">
+ <div class="img-video h-100 scale-img text-decoration-none position-relative" data-fancybox="video"
+ data-src="https://www.youtube.com/embed/<?php echo \html_entity_decode(Func::getYoutube($videonb[0]['link'])??'', ENT_QUOTES, 'UTF-8'); ?>"
+ title="<?php echo \html_entity_decode($videonb[0]['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php if($videonb[0]['photo'] !== null): ?>
+ <?php  $this->startComponent('component.image', [
+ 'class' => 'w-100',
+ 'w' => 380,
+ 'h' => 250,
+ 'z' => 1,
+ 'breakpoints' => [
+ 412 => 380,
+ ],
+ 'is_watermarks' => false,
+ 'destination' => 'news',
+ 'image' => $videonb[0]['photo'] ?? '',
+ 'alt' => $videonb[0]['name' . $lang] ?? '',
+ ]); ?>
+ <?php echo $this->renderComponent(); ?>
+ <?php else: ?>
+ <img class="w-100"
+ src="https://img.youtube.com/vi/<?php echo \html_entity_decode(Func::getYoutube($videonb[0]['link'])??'', ENT_QUOTES, 'UTF-8'); ?>/hqdefault.jpg" />
+ <?php endif; ?>
+ <div class="play-icon">
+ <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+ y="0px" height="70px" width="70px" viewBox="0 0 100 100" enable-background="new 0 0 100 100"
+ xml:space="preserve">
+ <path class="play-icon-stroke-solid" fill="none" stroke="white" d="M49.9,2.5C23.6,2.8,2.1,24.4,2.5,50.4C2.9,76.5,24.7,98,50.3,97.5c26.4-0.6,47.4-21.8,47.2-47.7
+ C97.3,23.7,75.7,2.3,49.9,2.5"></path>
+ <path class="play-icon-stroke-dotted" fill="none" stroke="white" d="M49.9,2.5C23.6,2.8,2.1,24.4,2.5,50.4C2.9,76.5,24.7,98,50.3,97.5c26.4-0.6,47.4-21.8,47.2-47.7
+ C97.3,23.7,75.7,2.3,49.9,2.5"></path>
+ <path class="play-icon-icon" fill="white"
+ d="M38,69c-1,0.5-1.8,0-1.8-1.1V32.1c0-1.1,0.8-1.6,1.8-1.1l34,18c1,0.5,1,1.4,0,1.9L38,69z">
+ </path>
+ </svg>
+ </div>
+ </div>
+ </div>
+ <select class="list-video" aria-label="List video">
+ <?php $__currentLoopData = $videonb; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $k => $v): $loop = $this->incrementLoopIndices();  ?>
+ <option value="<?php echo \html_entity_decode($v['id']??'', ENT_QUOTES, 'UTF-8'); ?>"><?php echo \html_entity_decode($v['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?></option>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </select>
+<?php elseif($types === 'fotorama'): ?>
+ <div class="fotorama" data-nav="thumbs" data-thumbwidth="<?php echo \html_entity_decode(device() == 'mobile' ? '120' : '285'??'', ENT_QUOTES, 'UTF-8'); ?>"
+ data-thumbheight="<?php echo \html_entity_decode(device() == 'mobile' ? '80' : '160'??'', ENT_QUOTES, 'UTF-8'); ?>"
+ data-height="<?php echo \html_entity_decode(device() == 'mobile' ? '250' : '500'??'', ENT_QUOTES, 'UTF-8'); ?>" data-max-width="100%"
+ data-thumbmargin="<?php echo \html_entity_decode(device() == 'mobile' ? '10' : '20'??'', ENT_QUOTES, 'UTF-8'); ?>" data-width="100%" data-ratio="16/9" data-visible="4"
+ data-videoplay="true" thumbborderwidth="1" data-stopautoplayontouch="false">
+ <?php $__currentLoopData = $videonb; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $key => $v): $loop = $this->incrementLoopIndices();  ?>
+ <div class="items-video w-100 h-100"
+ data-thumb="<?php echo \html_entity_decode(!empty($v->photo)
+ ? assets_photo('news', '145x100x1', $v->photo, 'thumbs')
+ : 'https://img.youtube.com/vi/' . Func::getYoutube($v['link']) . '/mqdefault.jpg'??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <div class="items-fotorama overflow-hidden w-100 h-100" data-fancybox="video"
+ data-src="https://www.youtube.com/embed/<?php echo \html_entity_decode(Func::getYoutube($v['link'])??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <div class="img-video w-100 h-100 rounded:15 scale-img position-relative image-fotorama">
+ <?php if(!empty($v->photo)): ?>
+ <?php  $this->startComponent('component.image', [
+ 'class' => 'w-100 h-100',
+ 'w' => 1200,
+ 'h' => 500,
+ 'z' => 1,
+ 'breakpoints' => [
+ 412 => 1200,
+ ],
+ 'is_watermarks' => false,
+ 'destination' => 'news',
+ 'image' => $v['photo'],
+ 'alt' => $v['name' . $lang] ?? '',
+ ]); ?>
+ <?php echo $this->renderComponent(); ?>
+ <?php else: ?>
+ <img class="w-100 h-100"
+ src="https://img.youtube.com/vi/<?php echo \html_entity_decode(Func::getYoutube($v['link'])??'', ENT_QUOTES, 'UTF-8'); ?>/hqdefault.jpg"
+ alt="<?php echo \html_entity_decode($v['name' . $lang] ?? ''??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <?php endif; ?>
+
+ <div class="play-icon">
+ <svg version="1.1" xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" height="70px" width="70px"
+ viewBox="0 0 100 100" enable-background="new 0 0 100 100" xml:space="preserve">
+ <path class="play-icon-stroke-solid" fill="none" stroke="white" d="M49.9,2.5C23.6,2.8,2.1,24.4,2.5,50.4C2.9,76.5,24.7,98,50.3,97.5c26.4-0.6,47.4-21.8,47.2-47.7
+ C97.3,23.7,75.7,2.3,49.9,2.5"></path>
+ <path class="play-icon-stroke-dotted" fill="none" stroke="white" d="M49.9,2.5C23.6,2.8,2.1,24.4,2.5,50.4C2.9,76.5,24.7,98,50.3,97.5c26.4-0.6,47.4-21.8,47.2-47.7
+ C97.3,23.7,75.7,2.3,49.9,2.5"></path>
+ <path class="play-icon-icon" fill="white"
+ d="M38,69c-1,0.5-1.8,0-1.8-1.1V32.1c0-1.1,0.8-1.6,1.8-1.1l34,18c1,0.5,1,1.4,0,1.9L38,69z">
+ </path>
+ </svg>
+ </div>
+ </div>
+ </div>
+ </div>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </div>
+<?php elseif($types === 'slider'): ?>
+ <div class="item-video">
+ <div class="inner-video types overflow-hidden" data-fancybox="video"
+ data-src="https://www.youtube.com/embed/<?php echo \html_entity_decode(Func::getYoutube($video->options2['link-youtube'])??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <div class="image-video rounded-[10px] h-[460px] lazy relative scale-img position-relative">
+ <?php if($video['photo'] !== null): ?>
+ <?php  $this->startComponent('component.image', [
+ 'class' => 'w-full lazy',
+ 'w' => $video->img->photo->width,
+ 'h' => $video->img->photo->height,
+ 'z' => 1,
+ 'breakpoints' => [
+ 412 => $video->img->photo->width,
+ ],
+ 'is_watermarks' => false,
+ 'destination' => 'news',
+ 'image' => $video['photo'] ?? '',
+ 'alt' => $video['name' . $lang] ?? '',
+ ]); ?>
+ <?php echo $this->renderComponent(); ?>
+ <?php else: ?>
+ <img class="w-full"
+ src="https://img.youtube.com/vi/<?php echo \html_entity_decode(Func::getYoutube($video->options2['link-youtube'])??'', ENT_QUOTES, 'UTF-8'); ?>/hqdefault.jpg" />
+ <?php endif; ?>
+
+ <div class="play-icon">
+ <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+ x="0px" y="0px" height="70px" width="70px" viewBox="0 0 100 100"
+ enable-background="new 0 0 100 100" xml:space="preserve">
+ <path class="play-icon-stroke-solid" fill="none" stroke="white" d="M49.9,2.5C23.6,2.8,2.1,24.4,2.5,50.4C2.9,76.5,24.7,98,50.3,97.5c26.4-0.6,47.4-21.8,47.2-47.7
+ C97.3,23.7,75.7,2.3,49.9,2.5"></path>
+ <path class="play-icon-stroke-dotted" fill="none" stroke="white" d="M49.9,2.5C23.6,2.8,2.1,24.4,2.5,50.4C2.9,76.5,24.7,98,50.3,97.5c26.4-0.6,47.4-21.8,47.2-47.7
+ C97.3,23.7,75.7,2.3,49.9,2.5"></path>
+ <path class="play-icon-icon" fill="white"
+ d="M38,69c-1,0.5-1.8,0-1.8-1.1V32.1c0-1.1,0.8-1.6,1.8-1.1l34,18c1,0.5,1,1.4,0,1.9L38,69z">
+ </path>
+ </svg>
+ </div>
+ </div>
+ </div>
+ </div>
+<?php endif; ?>

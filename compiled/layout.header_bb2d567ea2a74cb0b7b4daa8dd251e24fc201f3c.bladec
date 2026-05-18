@@ -1,0 +1,156 @@
+<header class="header-wrapper">
+ <div class="header-top mb-none">
+ <div class="wrap-content">
+ <div
+ class="header-top-flex border-b-[1px] border-main font-medium text-[16px] py-[10px] flex justify-between items-center flex-wrap gap-[15px]">
+
+ <div class="header-top__contact">
+ <a class="text-title font-bold text-[16px] hover:text-main hover:underline cursor-pointer">
+ <i class="fa-regular fa-location-dot"></i>
+ <?php echo \html_entity_decode($setting['address' . $lang] ?? ''??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </div>
+
+ <div class="header-top__contact">
+ <a href="mailTo:<?php echo \html_entity_decode($optSetting['email'] ?? ''??'', ENT_QUOTES, 'UTF-8'); ?>"
+ class="text-title font-bold text-[16px] hover:text-main hover:underline">
+ <i class="fa-regular fa-envelope"></i>
+ <?php echo \html_entity_decode($optSetting['email'] ?? ''??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </div>
+
+ <div class="header-top__contact flex items-center leading-[1] gap-[5px]">
+ <i class="fa-regular fa-phone"></i>
+ <a href="tel:<?php echo \html_entity_decode($optSetting['hotline'] ?? ''??'', ENT_QUOTES, 'UTF-8'); ?>"
+ class="text-title font-bold text-[16px] hover:text-main hover:underline">
+ <?php echo \html_entity_decode(Func::formatPhone($optSetting['hotline'] ?? '')??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ <span>-</span>
+ <a href="tel:<?php echo \html_entity_decode($optSetting['phone'] ?? ''??'', ENT_QUOTES, 'UTF-8'); ?>"
+ class="text-title font-bold text-[16px] hover:text-main hover:underline">
+ <?php echo \html_entity_decode(Func::formatPhone($optSetting['phone'] ?? '')??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </div>
+
+ <?php /*  <div class="header-top-info uppercase w-[50%]">
+ <marquee class="block"><?php echo \html_entity_decode($title_header['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?></marquee>
+ </div>
+
+ <div class="header-top-info flex items-center justify-end w-maxcontent ml-auto">
+ <?php if(env('LANG_ENABLED', true)): ?>
+ <?php if(env('LANG_CONFIG') === 'link'): ?>
+ <div x-data="{ open: false }" class="relative inline-block text-left">
+ <button @click="open = !open" class="flex items-center gap-2 py-0">
+ <?php if($lang == 'vi'): ?>
+ <img src="assets/images/flags/VI.png"
+ class="w-[28px] !h-[28px] rounded-[50%]" />
+ <span class="text-[16px] uppercase font-medium">Tiếng Việt</span>
+ <?php elseif($lang == 'en'): ?>
+ <img src="assets/images/flags/EN.png"
+ class="w-[28px] !h-[28px] rounded-[50%]" />
+ <span class="text-[16px] uppercase font-medium">English</span>
+ <?php elseif($lang == 'ja'): ?>
+ <img src="assets/images/flags/JP.png" class="w-[28px] h-[28px]" />
+ <span class="text-[16px] uppercase font-medium">日本語</span>
+ <?php endif; ?>
+
+ <!-- icon -->
+ <svg class="w-4 h-4 ml-1 transition-transform" :class="{ 'rotate-180': open }"
+ fill="none" stroke="currentColor" viewBox="0 0 24 24">
+ <path stroke-width="2" d="M19 9l-7 7-7-7" />
+ </svg>
+ </button>
+ <div x-show="open" @click.outside="open = false" @keydown.escape.window="open = false"
+ x-transition
+ class="absolute right-0 mt-2 w-44 bg-white border rounded-xl shadow-lg z-50">
+ <a href="<?php echo \html_entity_decode(url('langname', ['lang' => 'vi'], ['name' => PeceeRequest()->getLoadedRoute()->getName()])??'', ENT_QUOTES, 'UTF-8'); ?>"
+ class="flex items-center gap-2 text-[16px] justify-start py-2 px-3 uppercase hover:bg-gray-100 !text-main <?php echo \html_entity_decode($lang == 'vi' ? 'bg-gray-100 font-medium' : ''??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <img src="assets/images/flags/VI.png"
+ class="w-[28px] !h-[28px] rounded-[50%]" />
+ Tiếng Việt
+ </a>
+ <a href="<?php echo \html_entity_decode(url('langname', ['lang' => 'en'], ['name' => PeceeRequest()->getLoadedRoute()->getName()])??'', ENT_QUOTES, 'UTF-8'); ?>"
+ class="flex items-center gap-2 text-[16px] justify-start py-2 px-3 uppercase hover:bg-gray-100 !text-main <?php echo \html_entity_decode($lang == 'en' ? 'bg-gray-100 font-medium' : ''??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <img src="assets/images/flags/EN.png"
+ class="w-[28px] !h-[28px] rounded-[50%]" />
+ English
+ </a>
+ <a href="<?php echo \html_entity_decode(url('langname', ['lang' => 'ja'], ['name' => PeceeRequest()->getLoadedRoute()->getName()])??'', ENT_QUOTES, 'UTF-8'); ?>"
+ class="flex items-center gap-2 text-[16px] justify-start py-2 px-3 uppercase hover:bg-gray-100 !text-main <?php echo \html_entity_decode($lang == 'ja' ? 'bg-gray-100 font-medium' : ''??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <img src="assets/images/flags/JP.png" class="w-[28px] h-[28px]" />
+ 日本語
+ </a>
+ </div>
+ </div>
+ <?php else: ?>
+ <div class="header-changelang lang-session">
+ <a class="<?php echo \html_entity_decode($lang == 'vi' ? 'active' : ''??'', ENT_QUOTES, 'UTF-8'); ?>"
+ href="<?php echo \html_entity_decode(url('langname', ['lang' => 'vi'])??'', ENT_QUOTES, 'UTF-8'); ?>"><img src="assets/images/flags/VI.png"
+ alt="VI"></a>
+ <a class="<?php echo \html_entity_decode($lang == 'en' ? 'active' : ''??'', ENT_QUOTES, 'UTF-8'); ?>"
+ href="<?php echo \html_entity_decode(url('langname', ['lang' => 'en'])??'', ENT_QUOTES, 'UTF-8'); ?>"><img
+ src="assets/images/flags/EN.png" alt="EN"></a>
+ <a class="<?php echo \html_entity_decode($lang == 'ja' ? 'active' : ''??'', ENT_QUOTES, 'UTF-8'); ?>"
+ href="<?php echo \html_entity_decode(url('langname', ['lang' => 'ja'])??'', ENT_QUOTES, 'UTF-8'); ?>"><img
+ src="assets/images/flags/JP.png" alt="ja"></a>
+ </div>
+ <?php endif; ?>
+ <?php endif; ?>
+ </div>  */ ?>
+ </div>
+ </div>
+ </div>
+ <div class="header-bottom mb-none py-[10px]">
+ <div class="wrap-content">
+ <div class="header-bottom-flex flex justify-between items-center flex-wrap gap-[15px]">
+ <div class="header-logo">
+ <a href="<?php echo \html_entity_decode(url('index.' . $lang)??'', ENT_QUOTES, 'UTF-8'); ?>" class="peShiner peShiner-logo" data-id="logo">
+ <span class="d-block" style="max-width:<?php echo \html_entity_decode($logoPhoto->img->width??'', ENT_QUOTES, 'UTF-8'); ?>px">
+ <?php echo $this->runChild('component.image', [
+ 'class' => '',
+ 'w' => $logoPhoto->img->width ?? '',
+ 'h' => $logoPhoto->img->height ?? '',
+ 'z' => 0,
+ 'breakpoints' => [],
+ 'is_watermarks' => false,
+ 'destination' => 'photo',
+ 'image' => $logoPhoto['photo'] ?? '',
+ 'alt' => $setting['name' . $lang] ?? '',
+ ]); ?>
+ </span>
+ </a>
+ </div>
+
+ <div class="header-banner text-center">
+ <div class="header-banner__name leading-[1] mb-[5px] font-heavy text-main md:text-[60px] uppercase">
+ <?php echo \html_entity_decode($bannerText['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?></div>
+ <div class="header-banner__desc font-semi text-main-v2 md:text-[18px] uppercase">
+ <?php echo \html_entity_decode($bannerText['desc' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?></div>
+ </div>
+
+ <div class="header-hotline">
+ <div
+ class="header-hotline__text mb-[10px] font-semi text-[16px] text-white uppercase flex justify-center gap-[6px] items-center px-[18px] py-[7px] bg-main-v2 rounded-br-[16px] rounded-tl-[16px]">
+ <img src="assets/images/set/webp/header/hotline.webp" alt="">
+ <span><?php echo \html_entity_decode(__('web.hotro247')??'', ENT_QUOTES, 'UTF-8'); ?></span>
+ </div>
+ <a href="tel:<?php echo \html_entity_decode($optSetting['hotline'] ?? ''??'', ENT_QUOTES, 'UTF-8'); ?>"
+ class="font-bold !text-main text-[20px] hover:!text-main-v2 uppercase">
+ HOTLINE: <?php echo \html_entity_decode(Func::formatPhone($optSetting['hotline'] ?? '')??'', ENT_QUOTES, 'UTF-8'); ?>
+
+ </a>
+ </div>
+ 
+ <?php if(env('TRANSLATE_ENABLED', true)): ?>
+ <div class="header-translate">
+ <?php echo $this->runChild('component.translate'); ?>
+ </div>
+ <?php endif; ?>
+ </div>
+ </div>
+ </div>
+</header>

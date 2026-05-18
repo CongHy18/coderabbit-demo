@@ -1,0 +1,25 @@
+<?php $_shouldextend[2]=1; ?>
+<?php $this->startSection('contentmaster'); ?>
+ <section class="container-wrapper">
+ <?php echo $this->runChild('layout.seo'); ?>
+ <?php echo $this->runChild('layout.header'); ?>
+ <?php echo $this->runChild('layout.menu'); ?>
+ <?php echo $this->runChild('layout.mmenu'); ?>
+ <?php echo $this->includeWhen(!empty($slideshow), 'layout.slider'); ?>
+ <?php echo $this->includeWhen(\NASANICORE\Core\Support\Str::isNotEmpty(BreadCrumbs::get()), 'layout.breadcrumbs'); ?>
+ <?php echo $this->yieldContent('content'); ?>
+ <?php echo $this->runChild('layout.footer'); ?>
+ <?php echo $this->runChild('layout.extensions'); ?>
+ <?php if(env('APPSOCIAL_ENABLED', true)): ?>
+ <?php echo $this->runChild('component.page.app-social'); ?>
+ <?php endif; ?>
+ <?php if(env('LOADING_ENABLED', true)): ?>
+ <?php echo $this->runChild('component.page.loading'); ?>
+ <?php endif; ?>
+ <?php if(env('ANTICOPY_ENABLED', true)): ?>
+ <?php echo $this->runChild('component.page.anticopy'); ?>
+ <?php endif; ?>
+ </section>
+<?php $this->stopSection(); ?>
+
+<?php if (isset($_shouldextend[2])) { echo $this->runChild('master'); } ?>

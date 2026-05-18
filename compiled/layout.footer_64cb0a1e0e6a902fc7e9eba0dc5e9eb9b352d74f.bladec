@@ -1,0 +1,85 @@
+<footer class="footer-wrapper <?php echo \html_entity_decode($com !== 'trang-chu' ? 'footer-detail mt-0' : ''??'', ENT_QUOTES, 'UTF-8'); ?>">
+ <div class="footer-article py-[30px] md:py-[70px] bg-[linear-gradient(180deg,_#6F9B39,_#20582A)]">
+ <div class="wrap-content">
+ <div class="flex justify-between flex-wrap gap-[30px] md:gap-[0]">
+ <div class="footer-news w-full md:w-[200px]">
+ <a href="<?php echo \html_entity_decode(url('index.' . $lang)??'', ENT_QUOTES, 'UTF-8'); ?>" class="p-0 block mb-[10px] logo-footer" data-id="logo">
+ <span class="d-block mx-auto" style="max-width:<?php echo \html_entity_decode($logoPhotoFooter->img->width??'', ENT_QUOTES, 'UTF-8'); ?>px;">
+ <?php echo $this->runChild('component.image', [
+ 'class' => '',
+ 'w' => $logoPhotoFooter->img->width ?? '',
+ 'h' => $logoPhotoFooter->img->height ?? '',
+ 'z' => 0,
+ 'breakpoints' => [],
+ 'is_watermarks' => false,
+ 'destination' => 'photo',
+ 'image' => $logoPhotoFooter['photo'] ?? '',
+ 'alt' => $setting['name' . $lang] ?? '',
+ ]); ?>
+ </span>
+ </a>
+ <div class="name-logo-footer font-bold text-white text-[32px] uppercase text-center">
+ <?php echo \html_entity_decode($setting['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?></div>
+ </div>
+
+ <div class="footer-news w-full md:w-[350px]">
+ <h3
+ class="footer-title relative font-bold !text-[20px] !leading-[1.5] text-white uppercase mb-[20px]">
+ <?php echo \html_entity_decode($footer['name' . $lang] ?? ''??'', ENT_QUOTES, 'UTF-8'); ?></h3>
+ <div class="footer-info text-white"><?php echo Func::decodeHtmlChars($footer['content' . $lang] ?? ''); ?></div>
+ <div
+ class="social social-footer flex justify-start md:justify-start flex items-end content-center gap-[15px]">
+ <?php $__currentLoopData = $socialFooter; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $v): $loop = $this->incrementLoopIndices();  ?>
+ <a href="<?php echo \html_entity_decode($v->link??'', ENT_QUOTES, 'UTF-8'); ?>"
+ class="w-[44px] h-[44px] bg-white flex justify-center items-center content-center rounded-[12px]"
+ target="_blank">
+ <img src="<?php echo \html_entity_decode(assets_photo($v->photo, $v['photo'] ?? '')??'', ENT_QUOTES, 'UTF-8'); ?>"
+ alt="<?php echo \html_entity_decode($v['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?>">
+ </a>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </div>
+ </div>
+
+ <div class="footer-news w-full md:w-[235px]">
+ <h3 class="footer-title font-semi !text-[16px] !leading-[1.5] text-white uppercase mb-[15px]">
+ <?php echo \html_entity_decode(__('web.chinhsach')??'', ENT_QUOTES, 'UTF-8'); ?></h3>
+ <ul class="footer-ul p-0 m-0 list-none flex flex-col gap-[10px]">
+ <?php $__currentLoopData = $policy; $this->addLoop($__currentLoopData);$this->getFirstLoop();
+ foreach($__currentLoopData as $v): $loop = $this->incrementLoopIndices();  ?>
+ <li>
+ <a class="font-medium text-[16px] text-white hover:text-[#fd0] hover:!underline transition-all duration-300"
+ href="<?php echo \html_entity_decode(url('slugweb', ['slug' => $v['slug' . $lang]])??'', ENT_QUOTES, 'UTF-8'); ?>"><?php echo \html_entity_decode($v['name' . $lang]??'', ENT_QUOTES, 'UTF-8'); ?></a>
+ </li>
+ <?php endforeach; $this->popLoop(); $loop = $this->getFirstLoop(); ?>
+ </ul>
+ </div>
+ <div class="footer-news w-full md:w-[300px]">
+ <?php echo $this->runChild('component.fanpage', ['fanpage' => $optSetting['fanpage']]); ?>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="footer-powered py-[20px] bg-[#114C27]">
+ <div class="wrap-content">
+ <div class="footer-copyright text-center font-regular text-[15px] text-white">Copyright © 2026 <span
+ class="uppercase"><?= $setting['name' . $lang] ?></span>. Designed by <span
+ class="uppercase">Nasani.vn</span></div>
+ </div>
+ </div>
+</footer>
+
+<div id="footer-map">
+ <?php echo Func::decodeHtmlChars($optSetting['coords_iframe'] ?? ''); ?>
+
+</div>
+
+
+<div class="statistic hidden">
+ <span><?php echo \html_entity_decode(__('web.dangonline')??'', ENT_QUOTES, 'UTF-8'); ?>: <?php echo \html_entity_decode(Statistic::getOnline()??'', ENT_QUOTES, 'UTF-8'); ?></span>
+ <span><?php echo \html_entity_decode(__('web.trongngay')??'', ENT_QUOTES, 'UTF-8'); ?>: <?php echo \html_entity_decode(Statistic::getTodayRecord()??'', ENT_QUOTES, 'UTF-8'); ?></span>
+ <span><?php echo \html_entity_decode(__('web.trongtuan')??'', ENT_QUOTES, 'UTF-8'); ?>: <?php echo \html_entity_decode(Statistic::getWeekRecord()??'', ENT_QUOTES, 'UTF-8'); ?></span>
+ <span><?php echo \html_entity_decode(__('web.trongthang')??'', ENT_QUOTES, 'UTF-8'); ?>: <?php echo \html_entity_decode(Statistic::getMonthRecord()??'', ENT_QUOTES, 'UTF-8'); ?></span>
+ <span><?php echo \html_entity_decode(__('web.tong')??'', ENT_QUOTES, 'UTF-8'); ?>: <?php echo \html_entity_decode(Statistic::getTotalRecord()??'', ENT_QUOTES, 'UTF-8'); ?></span>
+</div>
